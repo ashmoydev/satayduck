@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import PostCard from "../components/PostCard.astro";
+import Layout from "../layouts/Layout.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<Layout title="Satay Duck" description="A small blog I'm building myself.">
+  <h1>Hello, this a work in progress, check my Git: https://github.com/ashmoydev/satayduck</h1>
+  <p>Newspaper Clippings</p>
+
+  <h2>Posts</h2>
+  <ul class="posts">
+    {posts.map((post) => <PostCard {...post.data} href={`/posts/${post.id}/`} />)}
+  </ul>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import { formatDate } from "../lib/formatDate";
+
+// The details this component needs. TypeScript flags any that are missing.
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  href: string;
+}
+
+const { title, description, date, href } = Astro.props;
+---
+
+<li>
+  <a href={href}>{title}</a>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  <p>{description}</p>
+</li>

@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const siteName = "Satay Duck";
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? siteName : `${title} | ${siteName}`}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      // Applies the saved theme before the page appears, so it doesn't flash.
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">{siteName}</a>
+      <button id="theme-toggle" type="button">Dark mode</button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <script>
+      import "../scripts/theme";
+    </script>
+  </body>
+</html>
