@@ -1,6 +1,6 @@
 ---
 title: My first post
-description: A one-line summary that shows on the homepage.
+description: Where to start, how to start
 date: 2026-12-30
 ---
 
