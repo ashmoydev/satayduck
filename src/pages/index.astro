@@ -8,6 +8,7 @@ const posts = (await getCollection("posts")).sort(
 );
 ---
 
+
 <Layout title="Satay Duck" description="A small blog I'm building myself.">
   <h1>Hello, this a work in progress, check my Git: https://github.com/ashmoydev/satayduck</h1>
   <p>Newspaper Clippings</p>
@@ -17,3 +18,10 @@ const posts = (await getCollection("posts")).sort(
     {posts.map((post) => <PostCard {...post.data} href={`/posts/${post.id}/`} />)}
   </ul>
 </Layout>
+
+<h2>Suggestion Box</h2>
+<p>
+  Share your thoughts with me
+   <a href="https://github.com/ashmoydev/satayduck/discussions">GitHub Discussions</a>.
+  You'll need a GitHub account.
+</p>
