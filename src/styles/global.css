@@ -98,3 +98,27 @@ button {
 .posts p {
   margin: 0.25rem 0 0;
 }
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link-card:hover {
+  border-color: var(--link);
+}
+
+.link-card img {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.3rem;
+  object-fit: cover;
+}

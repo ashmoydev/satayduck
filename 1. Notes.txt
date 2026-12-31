@@ -8,7 +8,10 @@ git commit -m "INSERT COMMIT COMMENT"
 git push
 }
 
-posts are markdown files
+http://localhost:4321/ 
+^^Link
+
+posts are markdown files - just copy/create new markdown per post, copy format of last
 "remove background" in documents before uploading
 
 STOP run, command: 
