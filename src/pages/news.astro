@@ -1,0 +1,258 @@
+---
+import { news } from "../data/news";
+import Layout from "../layouts/Layout.astro";
+import { formatDate } from "../lib/formatDate";
+import { getPreview } from "../lib/getPreview";
+
+// Which view new visitors see first: "grid" (squares) or "list" (single lines).
+const defaultView: "grid" | "list" = "grid";
+
+const articles = await Promise.all(
+  [...news]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(async (item) => {
+      const preview = item.title && item.image ? {} : await getPreview(item.url);
+      const source = new URL(item.url).hostname.replace(/^www\./, "");
+      return {
+        ...item,
+        source,
+        title: item.title ?? preview.title ?? source,
+        image: item.image ?? preview.image,
+      };
+    }),
+);
+---
+
+<Layout title="News" description="Articles I've been reading.">
+  <h1>News</h1>
+  <p>Articles from around the web that I think are worth reading.</p>
+
+  <div class="views" role="group" aria-label="Choose a view">
+    <button type="button" data-show="grid">Grid</button>
+    <button type="button" data-show="list">List</button>
+  </div>
+
+  <ul class="news" data-view={defaultView}>
+    {
+      articles.map((article) => (
+        <li>
+          <a href={article.url} title={article.note}>
+            <span class="thumbnail">
+              <span class="fallback" aria-hidden="true">{article.source}</span>
+              {article.image && (
+                <img src={article.image} alt="" loading="lazy" referrerpolicy="no-referrer" />
+              )}
+            </span>
+            <span class="title">{article.title}</span>
+            <span class="details">
+              {article.source} · {formatDate(new Date(article.date))}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <script is:inline>
+    // Applies the visitor's saved view straight away, so the page doesn't jump.
+    try {
+      const saved = localStorage.getItem("news-view");
+      if (saved === "grid" || saved === "list") {
+        document.querySelector(".news").dataset.view = saved;
+      }
+    } catch {}
+  </script>
+</Layout>
+
+<script>
+  const list = document.querySelector<HTMLUListElement>(".news");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-show]");
+
+  function markCurrent(): void {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.show === list?.dataset.view));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const view = button.dataset.show;
+      if (!list || !view) return;
+      list.dataset.view = view;
+      try {
+        localStorage.setItem("news-view", view);
+      } catch {
+        // Storage can be blocked. The switch still works for this visit.
+      }
+      markCurrent();
+    });
+  }
+
+  markCurrent();
+
+  // If a thumbnail can't load, remove it so the site name behind it shows.
+  for (const image of document.querySelectorAll<HTMLImageElement>(".thumbnail img")) {
+    if (image.complete && image.naturalWidth === 0) image.remove();
+    else image.addEventListener("error", () => image.remove());
+  }
+</script>
+
+<style>
+  .views {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .views button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--background);
+  }
+
+  .news {
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .news a:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .thumbnail {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--muted) 20%, var(--background));
+  }
+
+  .thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Grid: square pictures, three across */
+  .news[data-view="grid"] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .news[data-view="grid"] a {
+    position: relative;
+    display: block;
+  }
+
+  .news[data-view="grid"] .thumbnail {
+    aspect-ratio: 1;
+  }
+
+  .news[data-view="grid"] .title {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    overflow: hidden;
+    background: rgb(0 0 0 / 0.7);
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .news[data-view="grid"] a:hover .title,
+  .news[data-view="grid"] a:focus-visible .title {
+    opacity: 1;
+  }
+
+  .news[data-view="grid"] .details {
+    display: none;
+  }
+
+  /* List: one line for each article */
+  .news[data-view="list"] li {
+    border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, var(--background));
+  }
+
+  .news[data-view="list"] a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .news[data-view="list"] .thumbnail {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.3rem;
+  }
+
+  .news[data-view="list"] .fallback {
+    display: none;
+  }
+
+  .news[data-view="list"] .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .news[data-view="list"] a:hover .title {
+    text-decoration: underline;
+  }
+
+  .news[data-view="list"] .details {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* Phones: two squares across, and more room for the title in the list */
+  @media (max-width: 34rem) {
+    .news[data-view="grid"] {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news[data-view="list"] .details {
+      display: none;
+    }
+  }
+
+  /* Touchscreens can't hover, so the title sits along the bottom instead */
+  @media (hover: none) {
+    .news[data-view="grid"] .title {
+      inset: auto 0 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      padding: 0 0.5rem;
+      border-block: 0.35rem solid transparent;
+      font-size: 0.8rem;
+      text-align: left;
+      opacity: 1;
+    }
+  }
+</style>

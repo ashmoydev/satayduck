@@ -1,0 +1,37 @@
+cmd + k to clear text from terminal
+cmd + s to save 
+
+run the following to push to Git: 
+{
+git add -A
+git commit -m "INSERT COMMIT COMMENT"
+git push
+}
+
+posts are markdown files
+"remove background" in documents before uploading
+
+STOP run, command: 
+{
+    npx astro dev stop
+}
+
+
+// Add an article by copying one of these blocks. Replace these two examples.
+export const news: NewsItem[] = [
+  {
+    url: "https://github.com/withastro/astro",
+    date: "2026-12-31",
+    note: "The tool this blog is built with.",
+  },
+  {
+    url: "https://github.com/microsoft/TypeScript",
+    date: "2026-12-30",
+  },
+    {
+    url: "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+    date: "2026-08-26",
+    title: "The Hugging Face incident and the road ahead",
+    image: "https://images.ctfassets.net/kftzwdyauwt9/7jbTfQbHvOuLnJtYMi64y4/12f03addd9350bb3b4c359071aab7e45/hero-dark-social-v6.png?w=1600&h=900&fit=fill",
+  },
+];

@@ -1,0 +1,115 @@
+---
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+// Add, remove or reorder your links here.
+const links: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "Newspaper clippings", href: "/news/" },
+  { label: "Suggestion box", href: "https://github.com/ashmoydev/satayduck/discussions" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<button class="menu-button" type="button" popovertarget="sidebar" aria-label="Menu">☰</button>
+
+<nav id="sidebar" class="sidebar" popover aria-label="Main">
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} aria-current={link.href === currentPath ? "page" : undefined}>
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style is:global>
+  header {
+    gap: 0.75rem;
+  }
+
+  /* Keeps the site name on the left, beside the menu button */
+  header .site-name {
+    margin-right: auto;
+  }
+
+  header button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* A smaller site name on phones, so everything fits on one line */
+  @media (max-width: 34rem) {
+    header .site-name {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+  }
+
+  /* Phones and small windows: hidden until the menu button is pressed */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    box-sizing: border-box;
+    width: min(16rem, 80vw);
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid color-mix(in srgb, var(--muted) 35%, var(--background));
+    background: var(--background);
+    color: var(--text);
+  }
+
+  .sidebar::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .sidebar a:hover,
+  .sidebar a[aria-current="page"] {
+    background: color-mix(in srgb, var(--muted) 20%, var(--background));
+  }
+
+  .sidebar a[aria-current="page"] {
+    font-weight: bold;
+  }
+
+  /* Wide screens: always visible, with the page moved over to make room */
+  @media (min-width: 60rem) {
+    .menu-button {
+      display: none;
+    }
+
+    .sidebar {
+      display: block;
+      width: 14rem;
+    }
+
+    body {
+      margin-left: max(14rem, calc((100vw - 42.5rem) / 2));
+    }
+  }
+</style>
