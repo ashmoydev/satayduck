@@ -8,7 +8,7 @@ const posts = (await getCollection("posts")).sort(
 );
 ---
 
-
+{/*Core Layout*/}
 <Layout title="Satay Duck" description="A small blog I'm building myself.">
   <h1>Hello, this a work in progress, check my Git: https://github.com/ashmoydev/satayduck</h1>
   <p>Newspaper Clippings</p>
@@ -19,6 +19,7 @@ const posts = (await getCollection("posts")).sort(
   </ul>
 </Layout>
 
+{/*Suggestion Box Section*/}
 <h2>Suggestion Box</h2>
 <p>
   Share your thoughts with me on {" "}

@@ -69,8 +69,19 @@ button {
   cursor: pointer;
 }
 
+.site-name img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .site-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--text);
+  font-size: 1.95rem;
   font-weight: bold;
   text-decoration: none;
 }
