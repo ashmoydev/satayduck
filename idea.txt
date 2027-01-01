@@ -1,2 +1,3 @@
-Links to AI in the news 
-Submission Box - completed
+Links to AI in the news - completed 2026/31/12
+Submission Box - completed 2026/30/12
+Change Suggestion box to a page and add Git discussions link (instead of a renavigation) 
